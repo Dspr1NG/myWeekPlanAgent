@@ -4,12 +4,14 @@ from fastapi import FastAPI
 
 from app.api.amap import router as amap_router
 from app.api.llm import router as llm_router
+from app.api.plans import router as plans_router
 from app.config import load_settings
 
 
 app = FastAPI(title="My Week Plan Agent", version="0.1.0")
 app.include_router(llm_router)
 app.include_router(amap_router)
+app.include_router(plans_router)
 
 
 @app.get("/api/health")

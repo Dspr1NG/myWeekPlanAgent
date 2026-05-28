@@ -35,7 +35,7 @@ class MiniMaxClient:
     async def chat(self, message: str) -> LLMTextResult:
         response = await self._client.messages.create(
             model=self.model,
-            max_tokens=1024,
+            max_tokens=4096,
             messages=[{"role": "user", "content": message}],
         )
         text = _extract_text(response)
